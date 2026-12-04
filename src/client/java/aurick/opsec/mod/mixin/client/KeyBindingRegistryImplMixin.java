@@ -32,6 +32,12 @@ public class KeyBindingRegistryImplMixin {
     
     /**
      * Track mod keybind registration with mod ID.
+     *
+     * The handler deliberately declares no target-method parameters: Mixin accepts a
+     * "simple callback descriptor" ({@code (CallbackInfoReturnable;)V}) against any target
+     * signature, so this survives Fabric API adding parameters to the registry method
+     * (key-mapping-api 2.1.x added a {@code KeyMappingContext}). The keybind is taken from
+     * the return value instead of an injected argument.
      */
     //? if >=26.1 {
     /*@Inject(method = "registerKeyMapping", at = @At("RETURN"))*/
@@ -39,8 +45,9 @@ public class KeyBindingRegistryImplMixin {
     @SuppressWarnings("UnresolvedMixinReference")
     @Inject(method = "registerKeyBinding", at = @At("RETURN"))
     //?}
-    private static void opsec$onKeybindRegister(KeyMapping keyBinding, CallbackInfoReturnable<KeyMapping> cir) {
-        if (keyBinding == null) return;
+    private static void opsec$onKeybindRegister(CallbackInfoReturnable<?> cir) {
+        Object registered = cir.getReturnValue();
+        if (!(registered instanceof KeyMapping keyBinding)) return;
         
         // Determine which mod is registering this keybind via stack trace
         String modId = ModIdResolver.getModIdFromStacktrace();
