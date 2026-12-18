@@ -235,8 +235,6 @@
   "opsec.option.guardChatLinks": "Protección de enlaces/comandos del chat",
   "opsec.option.blockCookies": "Bloquear cookies",
   "opsec.option.blockCookies.tooltip": "Se niega a almacenar cualquier cookie que un servidor intente establecerte (MC 1.20.5+). Las cookies persisten entre reconexiones y saltos de Transfer, lo que las convierte en un rastreador listo para usar entre sesiones/servidores. Activado por defecto.",
-  "opsec.option.normalizeClientInfo": "Normalizador de información del cliente",
-  "opsec.option.normalizeClientInfo.tooltip": "Informa al servidor una combinación fija y común de idioma/distancia de visión/modo de chat/capas de skin en lugar de tus ajustes reales - esa combinación es en sí misma una huella. La mano principal se mantiene con tu ajuste real para que el brazo sincronizado por el servidor coincida con tu cliente. Activado por defecto - solo cambia lo que ve el servidor, no tus ajustes reales del cliente ni tu idioma.",
   "opsec.option.lazyServerPing": "Ping perezoso de la lista de servidores",
   "opsec.option.lazyServerPing.tooltip": "Evita que la pantalla de multijugador haga ping automáticamente a cada servidor guardado al abrirse - cada ping es un intento de conexión (y una fuga de IP) a un servidor al que no elegiste unirte. Con esto activado, los servidores guardados no muestran vista previa de MOTD/jugadores hasta que realmente te unas. Desactivado por defecto.",
   "opsec.option.commandHistoryGuard": "Protección del historial de comandos",

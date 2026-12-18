@@ -235,8 +235,6 @@
   "opsec.option.guardChatLinks": "チャットリンク/コマンドガード",
   "opsec.option.blockCookies": "クッキーをブロック",
   "opsec.option.blockCookies.tooltip": "サーバーが設定しようとするクッキーを一切保存しません（MC 1.20.5+）。クッキーは再接続やTransferホップをまたいで持続するため、セッション間/サーバー間の追跡ツールとしてすぐ使えます。デフォルトでオン。",
-  "opsec.option.normalizeClientInfo": "クライアント情報ノーマライザー",
-  "opsec.option.normalizeClientInfo.tooltip": "実際の設定ではなく、言語/描画距離/チャットモード/スキンレイヤーの固定された一般的な組み合わせをサーバーに報告します - その組み合わせ自体がフィンガープリントです。メインハンドは実際の設定のまま維持され、サーバーが同期する腕がクライアントと一致します。デフォルトでオン - これはサーバーが見るものだけを変え、実際のクライアント設定や言語は変えません。",
   "opsec.option.lazyServerPing": "遅延サーバーリストPing",
   "opsec.option.lazyServerPing.tooltip": "マルチプレイ画面を開いたときに保存済みの全サーバーへ自動Pingするのを止めます - 各Pingは参加を選んでいないサーバーへの接続試行（およびIP漏洩）です。これをオンにすると、実際に参加するまで保存済みサーバーはMOTD/プレイヤー数のプレビューを表示しません。デフォルトでオフ。",
   "opsec.option.commandHistoryGuard": "コマンド履歴ガード",

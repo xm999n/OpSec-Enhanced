@@ -48,7 +48,6 @@
 - **[Spoof As Options](#spoof-as-options)** - While spoofing as vanilla, optionally advertise as Lunar Client or Badlion Client instead
 - **[DPI Evasion (TLS Fragmentation)](#dpi-evasion-tls-fragmentation)** - Splits the mod's own update/integrity-check HTTPS handshake to dodge naive SNI-based connection blocking
 - **[Block Cookies](#block-cookies)** - Refuses to store server-set cookies (MC 1.20.5+), which otherwise persist across reconnects and Transfer hops
-- **[Client Information Normalizer](#client-information-normalizer)** - Reports a fixed, common language/view-distance/chat-mode/skin-layers combo instead of your real settings
 - **[Scrub Pack Download Headers](#scrub-pack-download-headers)** - Neutralizes the per-player HTTP headers vanilla sends when downloading a server resource pack
 - **[Command History Guard](#command-history-guard)** - Redacts `/login`, `/register`, `/changepassword` etc. arguments before they're written to `command_history.txt`
 - **[Auto-Purge Pack Cache On Exit](#auto-purge-pack-cache-on-exit)** - Wipes the downloaded-pack cache on game close, on top of per-account isolation
@@ -145,7 +144,6 @@ These options are **per server** — every rule carries its own copy, so one rul
 | **Block Cookies** | Enable/disable [cookie blocking](#block-cookies) (MC 1.20.5+, default: on) |
 | **Confirm Transfer** | Require confirmation before following a server's `Transfer` request (MC 1.20.5+) |
 | **Reselect Rule After Transfer** | Whether a server-sent `Transfer` picks the rule of the new target on its own, or keeps the rule of the server that sent it (MC 1.20.5+, default: on) |
-| **Client Information Normalizer** | Enable/disable [reporting a fixed common client info combo](#client-information-normalizer) (default: on) |
 | **Scrub Pack Download Headers** | Enable/disable [neutralizing per-player pack-download headers](#scrub-pack-download-headers) (MC 1.20.3+, default: on) |
 | **Auto-Purge Pack Cache On Exit** | Enable/disable [wiping the pack cache on game close](#auto-purge-pack-cache-on-exit) (default: off) |
 | **Lazy Server List Ping** | Enable/disable [skipping the automatic multiplayer-list ping](#lazy-server-list-ping) (default: off) |
@@ -328,16 +326,6 @@ MC 1.20.5+ lets a server send `ClientboundStoreCookiePacket` to persist an opaqu
 OpSec cancels `handleStoreCookie` outright when this is on, so no cookie is ever stored. A subsequent request for it gets vanilla's normal "never set" response (empty payload) — indistinguishable from a client that was never sent one.
 
 On by default (MC 1.20.5+ only; the packet doesn't exist on older versions).
-
----
-
-### Client Information Normalizer
-
-Every client sends a `ClientInformation` packet on join (language, view distance, chat visibility, chat colors, skin-layer bitmask, main hand, text filtering, server-listing opt-in). That combination of settings is itself a fingerprint — an unusual view distance plus an unusual language plus an unusual skin-layer mask narrows down who you are just as effectively as a mod list would.
-
-When enabled, OpSec replaces the outgoing `ClientInformation` with a common baseline (`en_us`, chat FULL, all skin layers on, text filtering off, listing on) instead of whatever you actually have configured. These are vanilla's real fresh-install defaults, not `ClientInformation.createDefault()`'s internal fallback (which reports an unrealistic view distance of 2 and all skin layers off — reporting that would stand out *more* than reporting nothing, same as bad brand spoofing would). View distance is picked once per game launch from a realistic weighted distribution (mostly 10, occasionally 8/12/16) instead of one fixed value for every install — a single universal combination is itself a cross-user fingerprint, since every OpSec client would otherwise report the exact same thing. Main hand is intentionally left unchanged: the server applies the reported value to your player entity and syncs it back to your client, so normalizing it would override your actual Main Hand setting and make switching it appear to do nothing.
-
-On by default — this only changes what the server sees, not your actual client settings or language. The one visible trade-off is the server's view of your chat visibility/settings not matching reality (mainly chat visibility — no gameplay-breaking effect either way).
 
 ---
 

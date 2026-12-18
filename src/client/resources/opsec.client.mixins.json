@@ -43,7 +43,6 @@
 		"TabNavigationBarMixin",
 		"TitleScreenMixin",
 		"ChatClickGuardMixin",
-		"ServerboundClientInformationPacketMixin",
 		"CrashReportMixin",
 		"ServerStatusPingerMixin",
 		"CommandHistoryMixin",

@@ -235,8 +235,6 @@
   "opsec.option.guardChatLinks": "Chat-Link-/Befehlsschutz",
   "opsec.option.blockCookies": "Cookies blockieren",
   "opsec.option.blockCookies.tooltip": "Weigert sich, jegliche Cookies zu speichern, die ein Server dir setzen möchte (MC 1.20.5+). Cookies bleiben über Wiederverbindungen und Transfer-Hops hinweg bestehen und sind damit ein fertiger sitzungs- und serverübergreifender Tracker. Standardmäßig an.",
-  "opsec.option.normalizeClientInfo": "Client-Informations-Normalisierer",
-  "opsec.option.normalizeClientInfo.tooltip": "Meldet dem Server eine feste, gängige Kombination aus Sprache/Sichtweite/Chat-Modus/Skin-Ebenen statt deiner echten Einstellungen - diese Kombination ist selbst ein Fingerabdruck. Die Haupthand bleibt bei deiner tatsächlichen Einstellung, damit der vom Server synchronisierte Arm zu deinem Client passt. Standardmäßig an - dies ändert nur, was der Server sieht, nicht deine tatsächlichen Client-Einstellungen oder Sprache.",
   "opsec.option.lazyServerPing": "Lazy Server List Ping",
   "opsec.option.lazyServerPing.tooltip": "Verhindert, dass der Mehrspieler-Bildschirm beim Öffnen automatisch jeden gespeicherten Server anpingt - jeder Ping ist ein Verbindungsversuch (und ein IP-Leak) zu einem Server, dem du nicht beitreten wolltest. Mit dieser Option zeigen gespeicherte Server keine MOTD/Spielerzahl-Vorschau, bis du ihnen tatsächlich beitrittst. Standardmäßig aus.",
   "opsec.option.commandHistoryGuard": "Befehlsverlauf-Schutz",

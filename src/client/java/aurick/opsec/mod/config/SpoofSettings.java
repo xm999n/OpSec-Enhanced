@@ -193,10 +193,6 @@ public class SpoofSettings {
     // Block ClientboundStoreCookiePacket outright (1.20.5+) — cookies persist across
     // reconnects/Transfer hops, a ready-made cross-session/cross-server tracker.
     private boolean blockCookies = true;
-    // Replace the outgoing ClientInformation (language/view-distance/chat-mode/skin-layers)
-    // with a fixed common baseline instead of the player's real settings; main hand is kept
-    // as configured because the server syncs it back to the client's player entity.
-    private boolean normalizeClientInfo = true;
     // Redact OS username, IP addresses, and the player's name from crash reports.
     private boolean logScrubberEnabled = true;
     // Skip the automatic ping of every saved server when the multiplayer screen opens.
@@ -397,9 +393,6 @@ public class SpoofSettings {
     public boolean isBlockCookies() { return blockCookies; }
     public void setBlockCookies(boolean blockCookies) { this.blockCookies = blockCookies; }
 
-    public boolean isNormalizeClientInfo() { return normalizeClientInfo; }
-    public void setNormalizeClientInfo(boolean normalizeClientInfo) { this.normalizeClientInfo = normalizeClientInfo; }
-
     public boolean isLogScrubberEnabled() { return logScrubberEnabled; }
     public void setLogScrubberEnabled(boolean logScrubberEnabled) { this.logScrubberEnabled = logScrubberEnabled; }
 
@@ -547,7 +540,6 @@ public class SpoofSettings {
         json.addProperty("disableTelemetry", disableTelemetry);
         json.addProperty("guardChatLinks", guardChatLinks);
         json.addProperty("blockCookies", blockCookies);
-        json.addProperty("normalizeClientInfo", normalizeClientInfo);
         json.addProperty("logScrubberEnabled", logScrubberEnabled);
         json.addProperty("lazyServerPing", lazyServerPing);
         json.addProperty("cloudflarePingRelayEnabled", cloudflarePingRelayEnabled);
@@ -695,7 +687,6 @@ public class SpoofSettings {
         if (json.has("disableTelemetry")) s.disableTelemetry = JsonSafe.bool(json, "disableTelemetry", true);
         if (json.has("guardChatLinks")) s.guardChatLinks = JsonSafe.bool(json, "guardChatLinks", true);
         if (json.has("blockCookies")) s.blockCookies = JsonSafe.bool(json, "blockCookies", true);
-        if (json.has("normalizeClientInfo")) s.normalizeClientInfo = JsonSafe.bool(json, "normalizeClientInfo", true);
         if (json.has("logScrubberEnabled")) s.logScrubberEnabled = JsonSafe.bool(json, "logScrubberEnabled", true);
         if (json.has("lazyServerPing")) s.lazyServerPing = JsonSafe.bool(json, "lazyServerPing", false);
         if (json.has("cloudflarePingRelayEnabled")) s.cloudflarePingRelayEnabled = JsonSafe.bool(json, "cloudflarePingRelayEnabled", false);
@@ -839,7 +830,6 @@ public class SpoofSettings {
         this.disableTelemetry = other.disableTelemetry;
         this.guardChatLinks = other.guardChatLinks;
         this.blockCookies = other.blockCookies;
-        this.normalizeClientInfo = other.normalizeClientInfo;
         this.logScrubberEnabled = other.logScrubberEnabled;
         this.lazyServerPing = other.lazyServerPing;
         this.cloudflarePingRelayEnabled = other.cloudflarePingRelayEnabled;

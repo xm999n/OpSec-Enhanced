@@ -275,8 +275,6 @@
   "opsec.option.guardChatLinks": "聊天链接/命令防护",
   "opsec.option.blockCookies": "阻止 Cookie",
   "opsec.option.blockCookies.tooltip": "拒绝存储服务器试图设置在你身上的任何 Cookie（MC 1.20.5+）。Cookie 在重连和 Transfer 跳转之间持续存在，使其成为现成的跨会话/跨服务器跟踪器。默认开启。",
-  "opsec.option.normalizeClientInfo": "客户端信息标准化",
-  "opsec.option.normalizeClientInfo.tooltip": "向服务器报告固定的、常见的语言/视距/聊天模式/皮肤层组合，而非你的真实设置——该组合本身就是一种指纹。主手保持你的实际设置，以便服务器同步的手臂与客户端一致。默认开启——这只改变服务器看到的内容，不改变你实际的客户端设置或语言。",
   "opsec.option.lazyServerPing": "延迟服务器列表 Ping",
   "opsec.option.lazyServerPing.tooltip": "阻止多人游戏界面在打开时自动 ping 每个保存的服务器——每次 ping 都是对你未选择加入的服务器的连接尝试（和 IP 泄露）。开启此项后，保存的服务器在你实际加入之前不会显示 MOTD/玩家数预览。默认关闭。",
   "opsec.option.commandHistoryGuard": "命令历史防护",
