@@ -193,8 +193,9 @@ public class SpoofSettings {
     // Block ClientboundStoreCookiePacket outright (1.20.5+) — cookies persist across
     // reconnects/Transfer hops, a ready-made cross-session/cross-server tracker.
     private boolean blockCookies = true;
-    // Replace the outgoing ClientInformation (language/view-distance/chat-mode/skin-layers/
-    // main-hand) with a fixed common baseline instead of the player's real settings.
+    // Replace the outgoing ClientInformation (language/view-distance/chat-mode/skin-layers)
+    // with a fixed common baseline instead of the player's real settings; main hand is kept
+    // as configured because the server syncs it back to the client's player entity.
     private boolean normalizeClientInfo = true;
     // Redact OS username, IP addresses, and the player's name from crash reports.
     private boolean logScrubberEnabled = true;

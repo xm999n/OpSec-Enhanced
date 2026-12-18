@@ -236,7 +236,7 @@
   "opsec.option.blockCookies": "Chặn Cookie",
   "opsec.option.blockCookies.tooltip": "Từ chối lưu trữ bất kỳ cookie nào mà máy chủ cố gắng đặt cho bạn (MC 1.20.5+). Cookie tồn tại qua các lần kết nối lại và các bước Transfer, khiến chúng trở thành công cụ theo dõi xuyên phiên/xuyên máy chủ sẵn có. Mặc định bật.",
   "opsec.option.normalizeClientInfo": "Bộ Chuẩn hóa Thông tin Client",
-  "opsec.option.normalizeClientInfo.tooltip": "Báo cáo cho máy chủ một tổ hợp cố định, phổ biến gồm ngôn ngữ/khoảng cách hiển thị/chế độ chat/lớp skin/tay chính thay vì cài đặt thực của bạn - bản thân tổ hợp đó là một dấu vân tay. Mặc định bật - điều này chỉ thay đổi những gì máy chủ thấy, không thay đổi cài đặt client thực tế hay ngôn ngữ của bạn.",
+  "opsec.option.normalizeClientInfo.tooltip": "Báo cáo cho máy chủ một tổ hợp cố định, phổ biến gồm ngôn ngữ/khoảng cách hiển thị/chế độ chat/lớp skin thay vì cài đặt thực của bạn - bản thân tổ hợp đó là một dấu vân tay. Tay chính được giữ theo cài đặt thực của bạn để cánh tay đồng bộ từ máy chủ khớp với client. Mặc định bật - điều này chỉ thay đổi những gì máy chủ thấy, không thay đổi cài đặt client thực tế hay ngôn ngữ của bạn.",
   "opsec.option.lazyServerPing": "Ping Danh sách Máy chủ Lười",
   "opsec.option.lazyServerPing.tooltip": "Ngăn màn hình nhiều người chơi tự động ping mọi máy chủ đã lưu khi mở - mỗi ping là một lần thử kết nối (và rò rỉ IP) đến máy chủ bạn không chọn tham gia. Với tùy chọn này bật, máy chủ đã lưu sẽ không hiển thị MOTD/số người chơi cho đến khi bạn thực sự tham gia. Mặc định tắt.",
   "opsec.option.commandHistoryGuard": "Bảo vệ Lịch sử Lệnh",

@@ -2,6 +2,7 @@ package aurick.opsec.mod.protection;
 
 import aurick.opsec.mod.config.OpsecConfig;
 import aurick.opsec.mod.tracking.ModRegistry;
+import aurick.opsec.mod.util.LunarCompat;
 //? if >=1.21.11 {
 /*import net.minecraft.resources.Identifier;*/
 //?} else {
@@ -47,6 +48,7 @@ public class ClientSpoofer {
     //?} else {
     public static boolean shouldDropInboundChannel(ResourceLocation channel) {
     //?}
+        if (LunarCompat.isAllowedNativeChannel(channel)) return false;
         if ("minecraft".equals(channel.getNamespace())) return false;
         if (isVanillaMode()) return true;
         return isFabricMode() && !ModRegistry.isWhitelistedChannel(channel);

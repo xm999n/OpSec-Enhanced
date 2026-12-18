@@ -1,7 +1,5 @@
 package aurick.opsec.mod.util;
 
-import net.minecraft.world.entity.HumanoidArm;
-
 import java.util.concurrent.ThreadLocalRandom;
 
 /**
@@ -9,7 +7,7 @@ import java.util.concurrent.ThreadLocalRandom;
  *
  * <p>A single universal baseline (view distance 10, always right-handed, ...) is itself a
  * fingerprint: every OpSec user reports the exact same combination, which a server could key
- * on just as easily as a real varied setting. These two fields vary per game launch within
+ * on just as easily as a real varied setting. The view distance varies per game launch within
  * realistic bounds — picked once and reused for every packet in a session (not reshuffled per
  * packet or per connection), since a value that changes without the player touching the
  * settings screen would itself look suspicious.</p>
@@ -17,7 +15,10 @@ import java.util.concurrent.ThreadLocalRandom;
  * <p>Everything else in {@code ClientInformation} stays at the fixed baseline — language,
  * chat visibility, skin layers, text filtering, and server listing opt-in are behavioral
  * rather than physical traits, and varying them risks looking more inconsistent (e.g.
- * filtering silently flipping between sessions) than a single common value does.</p>
+ * filtering silently flipping between sessions) than a single common value does. Main hand is
+ * deliberately not normalized: the server applies the reported value to the player entity
+ * and syncs it back to the client, so overriding it would visibly override the player's
+ * actual Main Hand setting (and break switching it).</p>
  */
 public final class NormalizedClientInfo {
 
@@ -26,10 +27,6 @@ public final class NormalizedClientInfo {
 
     public static final int VIEW_DISTANCE =
             VIEW_DISTANCE_CHOICES[ThreadLocalRandom.current().nextInt(VIEW_DISTANCE_CHOICES.length)];
-
-    /** ~10% of real players report off-hand/left-handed, matching general left-handedness rates. */
-    public static final HumanoidArm MAIN_HAND =
-            ThreadLocalRandom.current().nextInt(10) == 0 ? HumanoidArm.LEFT : HumanoidArm.RIGHT;
 
     private NormalizedClientInfo() {}
 }

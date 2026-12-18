@@ -13,13 +13,16 @@ def minecraft_version = property("minecraft_version")
 def minecraft_version_range = findProperty("minecraft_version_range") ?: ">=1.21.1"
 def version_suffix = findProperty("version_suffix") ?: minecraft_version
 def isUnobfuscated = (findProperty("minecraft_version")?.toString() ?: "").startsWith("26")
-// The runtime dependency is pinned to an EXACT Cloth Config version, never a range.
+// The runtime dependency defaults to an EXACT Cloth Config version, never an open range.
 // The CC release line is not semver-safe across MC lines: 21.11.160 declares
 // ">=1.21.9-" (which numerically admits 26.x) but its jar still ships the old
 // render(GuiGraphics,...) path and references net.minecraft.resources.Identifier,
 // which does not exist on 1.21.9/1.21.10. A range would silently resolve that
 // jar onto 1.21.9 and crash at runtime with NoClassDefFoundError.
-def clothConfigVersionRange = property('cloth_config_version').toString()
+// A target may override the runtime check with `cloth_config_version_range` when the
+// override stays inside one Minecraft line (e.g. `26.3.x`) and the build dependency
+// stays pinned to the newest artifact the code was compiled against.
+def clothConfigVersionRange = findProperty('cloth_config_version_range') ?: property('cloth_config_version').toString()
 
 // Numeric semver compare for Stonecutter-style gating in resources.
 // Stonecutter handles per-file directives in .java, but its default config

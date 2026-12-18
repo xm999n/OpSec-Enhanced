@@ -4,6 +4,7 @@ import aurick.opsec.mod.Opsec;
 import aurick.opsec.mod.config.OpsecConfig;
 import aurick.opsec.mod.tracking.ModRegistry;
 import aurick.opsec.mod.util.LocalAddressUtil;
+import aurick.opsec.mod.util.LunarCompat;
 import io.netty.channel.Channel;
 import io.netty.channel.ChannelHandlerContext;
 import io.netty.channel.ChannelOutboundHandlerAdapter;
@@ -146,6 +147,11 @@ public class ClientConnectionMixin {
             }
 
             if (payload instanceof BrandPayload) {
+                ctx.write(msg, promise);
+                return;
+            }
+
+            if (LunarCompat.isAllowedNativeChannel(payloadId)) {
                 ctx.write(msg, promise);
                 return;
             }
@@ -350,7 +356,11 @@ public class ClientConnectionMixin {
         if (payload instanceof BrandPayload) {
             return;
         }
-        
+
+        if (LunarCompat.isAllowedNativeChannel(payloadId)) {
+            return;
+        }
+
         if (config.getSettings().isVanillaMode()) {
             Opsec.LOGGER.debug("[OpSec] VANILLA MODE - Blocking: {}", payloadId);
             ci.cancel();

@@ -276,7 +276,7 @@
   "opsec.option.blockCookies": "阻擋 Cookie",
   "opsec.option.blockCookies.tooltip": "拒絕儲存伺服器試圖設定在你身上的任何 Cookie（MC 1.20.5+）。Cookie 在重連和 Transfer 跳轉之間持續存在，使其成為現成的跨工作階段/跨伺服器追蹤器。預設開啟。",
   "opsec.option.normalizeClientInfo": "用戶端資訊標準化",
-  "opsec.option.normalizeClientInfo.tooltip": "向伺服器回報固定的、常見的語言/視距/聊天模式/外觀層/主手組合，而非你的真實設定——該組合本身就是一種指紋。預設開啟——這只改變伺服器看到的內容，不改變你實際的用戶端設定或語言。",
+  "opsec.option.normalizeClientInfo.tooltip": "向伺服器回報固定的、常見的語言/視距/聊天模式/外觀層組合，而非你的真實設定——該組合本身就是一種指紋。主手保持你的實際設定，讓伺服器同步的手臂與用戶端一致。預設開啟——這只改變伺服器看到的內容，不改變你實際的用戶端設定或語言。",
   "opsec.option.lazyServerPing": "延遲伺服器列表 Ping",
   "opsec.option.lazyServerPing.tooltip": "阻止多人遊戲介面在開啟時自動 ping 每個儲存的伺服器——每次 ping 都是對你未選擇加入的伺服器的連線嘗試（和 IP 洩露）。開啟此項後，儲存的伺服器在你實際加入之前不會顯示 MOTD/玩家數預覽。預設關閉。",
   "opsec.option.commandHistoryGuard": "指令歷史防護",

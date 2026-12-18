@@ -22,9 +22,12 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 /**
  * Replaces the outgoing {@code ClientInformation} (language, view distance, chat mode,
- * skin-layer bitmask, main hand, ...) with a fixed, common baseline when Client Info
+ * skin-layer bitmask, ...) with a fixed, common baseline when Client Info
  * Normalizer is on, instead of whatever the player actually has configured — this
  * combination is a fingerprint (see the packet-leak writeup this feature came from).
+ * Main hand is passed through unchanged: the server applies it to the player entity and
+ * syncs it back to the client, so overriding it would override the player's actual
+ * Main Hand setting and make switching it ineffective.
  * The chosen values are vanilla's actual fresh-install defaults (not the degenerate
  * {@code ClientInformation.createDefault()} fallback, which reports a suspiciously low
  * view distance of 2 and all skin layers off — reporting that would stand out MORE than
@@ -44,7 +47,7 @@ public abstract class ServerboundClientInformationPacketMixin {
     private void opsec$normalize(ClientInformation information, CallbackInfo ci) {
         if (OpsecConfig.getInstance().getSettings().isNormalizeClientInfo()) {
             this.information = new ClientInformation("en_us", aurick.opsec.mod.util.NormalizedClientInfo.VIEW_DISTANCE,
-                    ChatVisiblity.FULL, true, 0x7F, aurick.opsec.mod.util.NormalizedClientInfo.MAIN_HAND,
+                    ChatVisiblity.FULL, true, 0x7F, information.mainHand(),
                     false, true, ParticleStatus.ALL);
         }
     }
@@ -58,7 +61,7 @@ public abstract class ServerboundClientInformationPacketMixin {
     private void opsec$normalize(ClientInformation information, CallbackInfo ci) {
         if (OpsecConfig.getInstance().getSettings().isNormalizeClientInfo()) {
             this.information = new ClientInformation("en_us", aurick.opsec.mod.util.NormalizedClientInfo.VIEW_DISTANCE,
-                    ChatVisiblity.FULL, true, 0x7F, aurick.opsec.mod.util.NormalizedClientInfo.MAIN_HAND,
+                    ChatVisiblity.FULL, true, 0x7F, information.mainHand(),
                     false, true);
         }
     }
@@ -87,10 +90,6 @@ public abstract class ServerboundClientInformationPacketMixin {
     @Final
     @Mutable
     @Shadow
-    private HumanoidArm mainHand;
-    @Final
-    @Mutable
-    @Shadow
     private boolean textFilteringEnabled;
     @Final
     @Mutable
@@ -106,7 +105,6 @@ public abstract class ServerboundClientInformationPacketMixin {
             this.chatVisibility = ChatVisiblity.FULL;
             this.chatColors = true;
             this.modelCustomisation = 0x7F;
-            this.mainHand = aurick.opsec.mod.util.NormalizedClientInfo.MAIN_HAND;
             this.textFilteringEnabled = false;
             this.allowsListing = true;
         }

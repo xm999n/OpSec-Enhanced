@@ -37,7 +37,6 @@
 		"exploitpreventer": "*"
 	},
 	"breaks": {
-		"ichor": "*",
 		"labymod": "*",
 		"autismsexdefender": "*"
 	},

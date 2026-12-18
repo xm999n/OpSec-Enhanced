@@ -7,6 +7,7 @@ import aurick.opsec.mod.config.SpoofSettings;
 import aurick.opsec.mod.lang.OpsecLang;
 import aurick.opsec.mod.lang.OpsecStrings;
 import aurick.opsec.mod.util.KeybindDefaults;
+import aurick.opsec.mod.util.LunarCompat;
 import net.fabricmc.loader.api.FabricLoader;
 import net.fabricmc.loader.api.ModContainer;
 import net.fabricmc.loader.api.metadata.ModDependency;
@@ -1170,6 +1171,7 @@ public class ModRegistry {
     public static boolean isWhitelistedChannel(ResourceLocation channel) {
     //?}
         if (channel == null) return false;
+        if (LunarCompat.isAllowedNativeChannel(channel)) return true;
 
         String namespace = channel.getNamespace();
         String path = channel.getPath();
