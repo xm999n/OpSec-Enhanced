@@ -117,17 +117,6 @@ public abstract class TranslatableContentsMixin implements OpsecFromPacketAccess
         SpoofSettings settings = config.getSettings();
 
         if (ModRegistry.isVanillaTranslationKey(translationKey)) {
-            // Client Information Normalizer claims language=en_us; a server-authored
-            // component (sign/anvil default text, same mechanism as the mod-keybind sign
-            // exploit — see wurst.wiki's sign_translation_vulnerability) can otherwise
-            // still observe the player's real configured language via a vanilla key that
-            // differs by locale. Resolve against the game's own built-in en_us table here
-            // instead, so the claim holds up against that specific probe.
-            if (settings.isNormalizeClientInfo()) {
-                String enUsValue = aurick.opsec.mod.util.VanillaEnUsLanguage.get(translationKey, defaultValue);
-                opsec$logNormalized(translationKey, enUsValue);
-                return enUsValue;
-            }
             opsec$reportPassthrough(translationKey, defaultValue);
             return OPSEC_ALLOW_ORIGINAL;
         }
@@ -142,7 +131,7 @@ public abstract class TranslatableContentsMixin implements OpsecFromPacketAccess
 
         // VANILLA MODE: Block all mod keys
         if (settings.isVanillaMode()) {
-            String blockedValue = opsec$getBlockedValue(translationKey, defaultValue, settings.isNormalizeClientInfo());
+            String blockedValue = opsec$getBlockedValue(translationKey, defaultValue);
             opsec$logBlocked(translationKey, blockedValue);
             return blockedValue;
         }
@@ -153,7 +142,7 @@ public abstract class TranslatableContentsMixin implements OpsecFromPacketAccess
                 opsec$reportPassthrough(translationKey, defaultValue);
                 return OPSEC_ALLOW_ORIGINAL;
             }
-            String blockedValue = opsec$getBlockedValue(translationKey, defaultValue, settings.isNormalizeClientInfo());
+            String blockedValue = opsec$getBlockedValue(translationKey, defaultValue);
             opsec$logBlocked(translationKey, blockedValue);
             return blockedValue;
         }
@@ -163,7 +152,7 @@ public abstract class TranslatableContentsMixin implements OpsecFromPacketAccess
             opsec$reportPassthrough(translationKey, defaultValue);
             return OPSEC_ALLOW_ORIGINAL;
         }
-        String blockedValue = opsec$getBlockedValue(translationKey, defaultValue, settings.isNormalizeClientInfo());
+        String blockedValue = opsec$getBlockedValue(translationKey, defaultValue);
         opsec$logBlocked(translationKey, blockedValue);
         return blockedValue;
     }
@@ -187,35 +176,11 @@ public abstract class TranslatableContentsMixin implements OpsecFromPacketAccess
     }
 
     /**
-     * Log the Client Information Normalizer's deliberate en_us override.
-     * Unlike {@link #opsec$logBlocked}, this never compares against the player's live
-     * locale — the Normalizer intentionally serves en_us regardless of locale, so that
-     * comparison would differ (and fire a false "probe detected") on essentially every
-     * string for any non-en_us player, which is the feature working as intended, not
-     * a probe.
-     */
-    @Unique
-    private void opsec$logNormalized(String translationKey, String enUsValue) {
-        if (opsec$silent || opsec$reported) return;
-        opsec$reported = true;
-        TranslationProtectionHandler.sendDetailDebug(InterceptionType.TRANSLATION, translationKey, enUsValue, enUsValue);
-        TranslationProtectionHandler.logDetection(InterceptionType.TRANSLATION, translationKey, enUsValue, enUsValue);
-    }
-
-    /**
      * Pack-defined value when present (independent of storage merge order), else {@code defaultValue}.
-     *
-     * <p>With the Client Information Normalizer on, the client claims {@code en_us}, so only
-     * the pack's {@code en_us} value may be shown — a pack value in the player's real locale
-     * contradicts the claimed locale. When the pack defines no {@code en_us} entry for the
-     * key, an en_us client would not resolve the key at all, so {@code defaultValue} (the
-     * raw key) is the faithful answer.</p>
      */
     @Unique
-    private String opsec$getBlockedValue(String translationKey, String defaultValue, boolean normalizeClientInfo) {
-        String packValue = normalizeClientInfo
-                ? ModRegistry.getServerPackEnUsTranslation(translationKey)
-                : ModRegistry.getServerPackTranslation(translationKey);
+    private String opsec$getBlockedValue(String translationKey, String defaultValue) {
+        String packValue = ModRegistry.getServerPackTranslation(translationKey);
         return packValue != null ? packValue : defaultValue;
     }
 

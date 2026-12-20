@@ -119,8 +119,6 @@ public final class OpsecStrings {
     public static final String OPTION_GUARD_CHAT_LINKS = "opsec.option.guardChatLinks";
     public static final String OPTION_BLOCK_COOKIES = "opsec.option.blockCookies";
     public static final String TOOLTIP_BLOCK_COOKIES = "opsec.option.blockCookies.tooltip";
-    public static final String OPTION_NORMALIZE_CLIENT_INFO = "opsec.option.normalizeClientInfo";
-    public static final String TOOLTIP_NORMALIZE_CLIENT_INFO = "opsec.option.normalizeClientInfo.tooltip";
     public static final String OPTION_LAZY_SERVER_PING = "opsec.option.lazyServerPing";
     public static final String TOOLTIP_LAZY_SERVER_PING = "opsec.option.lazyServerPing.tooltip";
     public static final String OPTION_COMMAND_HISTORY_GUARD = "opsec.option.commandHistoryGuard";

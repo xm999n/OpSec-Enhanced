@@ -621,12 +621,6 @@ public final class RuleSettingsScreen {
         //?}
 
         group.add(builder.entryBuilder()
-                .startBooleanToggle(OpsecLang.component(OpsecStrings.OPTION_NORMALIZE_CLIENT_INFO), settings.isNormalizeClientInfo())
-                .setTooltip(OpsecLang.component(OpsecStrings.TOOLTIP_NORMALIZE_CLIENT_INFO))
-                .setSaveConsumer(settings::setNormalizeClientInfo)
-                .build());
-
-        group.add(builder.entryBuilder()
                 .startBooleanToggle(OpsecLang.component(OpsecStrings.OPTION_LAZY_SERVER_PING), settings.isLazyServerPing())
                 .setTooltip(OpsecLang.component(OpsecStrings.TOOLTIP_LAZY_SERVER_PING))
                 .setSaveConsumer(settings::setLazyServerPing)
